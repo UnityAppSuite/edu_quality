@@ -216,7 +216,7 @@ def get_cmap_period_no(self):
 	if not self.get("subject") or not self.get("academic_year"):
 		return
 
-	max_period_list = frappe.db.get_list(
+	periods = frappe.get_list(
 		"CMAP",
 		filters={
 			"subject": self.get("subject"),
@@ -224,14 +224,13 @@ def get_cmap_period_no(self):
 			"class": self.get("class"),
 			"reserved_for_portion_circular": 0,
 		},
-		fields=["MAX(period)"],
+		pluck="period",
 	)
-
-	max_period = max_period_list[0].get("MAX(period)", 0)
-	if not self.get("period") and not max_period or isinstance(max_period, str):
-		return 1
-	elif str(self.get("period")) == max_period or not self.get("period"):
-		return int(max_period) + 1
+	# period is a Data field and reserved periods are alphanumeric codes,
+	# so take the max over numeric periods only.
+	max_period = max((int(p) for p in periods if str(p or "").strip().isdigit()), default=0)
+	if not self.get("period") or str(self.get("period")) == str(max_period):
+		return max_period + 1
 
 
 @frappe.whitelist()
