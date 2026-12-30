@@ -75,25 +75,7 @@ def autoname(self, method=None):
 	if self.get("custom_is_cmap"):
 		self.item_code = name(self)
 	self.name = self.item_code
-	if self.get("custom_is_cmap") or not self.get("item_name"):
-		self.item_name = self.item_code
-
-
-def after_rename(self, method=None, old=None, new=None, merge=False):
-	"""Refresh the Item Name stored on Assets; a rename only updates link fields."""
-	frappe.db.set_value(
-		"Asset", {"item_code": self.name}, "item_name", self.item_name, update_modified=False
-	)
-
-
-def set_asset_item_name(doc, method=None):
-	"""Fill Item Name on Assets auto-created from a purchase.
-
-	ERPNext creates those with ``db_insert``, which skips ``fetch_from`` and
-	``before_insert``. ``before_naming`` is the one event that still runs.
-	"""
-	if doc.item_code and not doc.item_name:
-		doc.item_name = frappe.get_cached_value("Item", doc.item_code, "item_name")
+	self.item_name = self.item_code
 
 
 @frappe.whitelist()
