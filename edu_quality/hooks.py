@@ -219,7 +219,9 @@ doc_events = {
 		"before_insert": "edu_quality.overrides_hooks.item.before_insert",
 		"after_delete": "edu_quality.overrides_hooks.item.after_delete",
 		"on_update": "edu_quality.overrides_hooks.item.on_update",
+		"after_rename": "edu_quality.overrides_hooks.item.after_rename",
 	},
+	"Asset": {"before_naming": "edu_quality.overrides_hooks.item.set_asset_item_name"},
 	"Program": {"validate": "edu_quality.public.py.program.validate"},
 	"Topic": {
 		"autoname": "edu_quality.overrides_hooks.topic.autoname",
